@@ -1,4 +1,4 @@
-import {Command, Flags} from '@oclif/core'
+import {Args, Command, Flags} from '@oclif/core'
 import {GraphQLClient, gql} from 'graphql-request'
 import asyncForEach from '../utils/async-foreach.js'
 
@@ -115,20 +115,18 @@ AddFieldToEveryPhaseCommand.flags = {
   }),
 }
 
-AddFieldToEveryPhaseCommand.args = [
-  {
-    name: 'token',
+AddFieldToEveryPhaseCommand.args = {
+  token: Args.string({
     required: true,
     description: 'The API-Token for the Pipefy GraphQL API',
     hidden: false,
-  },
-  {
-    name: 'pipeId',
+  }),
+  pipeId: Args.string({
     required: true,
     description: 'The id of the pipe to add the fields to.',
     hidden: false
-  },
-]
+  }),
+}
 
 // module.exports = AddFieldToEveryPhaseCommand
 export default AddFieldToEveryPhaseCommand

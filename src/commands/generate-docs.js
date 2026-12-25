@@ -1,4 +1,4 @@
-import { Command, Flags } from "@oclif/core";
+import { Args, Command, Flags } from "@oclif/core";
 import { GraphQLClient, gql } from "graphql-request";
 import renderer from "../documentator/renderer.js";
 import path from "path";
@@ -307,27 +307,24 @@ GenerateDocsCommand.flags = {
   }),
 };
 
-GenerateDocsCommand.args = [
-  {
-    name: "token",
+GenerateDocsCommand.args = {
+  token: Args.string({
     required: true,
     description: "The API-Token for the Pipefy GraphQL API",
     hidden: false,
-  },
-  {
-    name: "organizationId",
+  }),
+  organizationId: Args.string({
     required: true,
     description: "The id of the organization whose Pipes to document.",
     hidden: false,
-  },
-  {
-    name: "pipeIds",
+  }),
+  pipeIds: Args.string({
     required: false,
     description:
       "The comma-separated ids of the pipes to document. Empty = all pipes of your organization.",
     hidden: false,
-  },
-];
+  }),
+};
 
 // module.exports = GenerateDocsCommand
 export default GenerateDocsCommand;

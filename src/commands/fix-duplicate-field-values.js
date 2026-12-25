@@ -1,4 +1,4 @@
-import { Command, Flags } from "@oclif/core";
+import { Args, Command, Flags } from "@oclif/core";
 import { GraphQLClient, gql } from "graphql-request";
 import arrayEqual from "../utils/array-equal.js";
 import asyncForEach from "../utils/async-foreach.js";
@@ -215,19 +215,17 @@ FixDuplicateDBFieldValuesCommand.flags = {
   }),
 };
 
-FixDuplicateDBFieldValuesCommand.args = [
-  {
-    name: "token",
+FixDuplicateDBFieldValuesCommand.args = {
+  token: Args.string({
     required: true,
     description: "The API-Token for the Pipefy GraphQL API",
     hidden: false,
-  },
-  {
-    name: "databaseId",
+  }),
+  databaseId: Args.string({
     required: true,
     description: "The id of the database to filter for duplicates.",
     hidden: false,
-  },
-];
+  }),
+};
 
 export default FixDuplicateDBFieldValuesCommand;
