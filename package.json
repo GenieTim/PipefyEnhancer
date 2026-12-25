@@ -14,7 +14,7 @@
     "@oclif/plugin-version": "^2.2.36",
     "graphql": "^16.12.0",
     "graphql-request": "^7.3.1",
-    "inquirer": "^12.10.0",
+    "inquirer": "^16.0.2",
     "playwright": "^1.56.1",
     "twing": "^7.2.2",
     "y18n": "^5.0.8"
