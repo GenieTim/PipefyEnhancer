@@ -1,7 +1,12 @@
 import assert from 'node:assert/strict'
 import {spawn} from 'node:child_process'
 import {
-  chmod, mkdtemp, readdir, readFile, rm, writeFile,
+  chmod,
+  mkdtemp,
+  readdir,
+  readFile,
+  rm,
+  writeFile,
 } from 'node:fs/promises'
 import {tmpdir} from 'node:os'
 import path from 'node:path'
@@ -71,17 +76,17 @@ test('prints its version with the version flag and plugin', async () => {
 test('parses flags', async () => {
   const {code, stderr, stdout} = await run(['hello', '--name', 'Pipefy'])
   assert.equal(code, 0, stderr)
-  assert.match(stdout, /^hello Pipefy from/)
+  assert.match(stdout, /^hello Pipefy from/v)
 })
 
 test('fails for unknown flags and commands', async () => {
   const flag = await run(['hello', '--unknown'])
   assert.notEqual(flag.code, 0)
-  assert.match(flag.stderr, /Nonexistent flag: --unknown/)
+  assert.match(flag.stderr, /Nonexistent flag: --unknown/v)
 
   const command = await run(['unknown'])
   assert.notEqual(command.code, 0)
-  assert.match(command.stderr, /unknown not found/)
+  assert.match(command.stderr, /unknown not found/v)
 })
 
 test('shows a help page for every command', async () => {
@@ -91,19 +96,19 @@ test('shows a help page for every command', async () => {
   assert.ok(commands.length > 10)
 
   await Promise.all(commands.map(async command => {
-    assert.match(overview, new RegExp(`^ {2}${command} `, 'm'))
+    assert.match(overview, new RegExp(`^ {2}${command} `, 'mv'))
     const {code, stderr, stdout} = await run(['help', command])
     assert.equal(code, 0, stderr)
-    assert.match(stdout, new RegExp(`\\$ pipefy-enhancer ${command}`))
+    assert.match(stdout, new RegExp(String.raw`\$ pipefy-enhancer ${command}`, 'v'))
     // the token is an argument of all commands that access Pipefy
-    if (command !== 'hello') assert.match(stdout, /ARGUMENTS\n\s+TOKEN /)
+    if (command !== 'hello') assert.match(stdout, /ARGUMENTS\n\s+TOKEN /v)
   }))
 })
 
 test('requires the arguments of a command', async () => {
   const {code, requests, stderr} = await run(['generate-docs', 'secret'])
   assert.notEqual(code, 0)
-  assert.match(stderr, /Missing 1 required arg/)
+  assert.match(stderr, /Missing 1 required arg/v)
   assert.deepEqual(requests, [])
 })
 
@@ -114,11 +119,11 @@ test('generates the translated documentation of a pipe', async () => {
   assert.ok(requests.every(request => request.authorization === 'Bearer secret'))
 
   const html = await readFile(path.join(workDir, 'docs_7.html'), 'utf8')
-  assert.match(html, /Pipefy Documentation of Pipe (?:'|&#0?39;)Test Pipe(?:'|&#0?39;)/)
-  assert.match(html, /Phase (?:'|&#0?39;)Start(?:'|&#0?39;)/)
-  assert.match(html, /This field has type (?:"|&quot;)short_text(?:"|&quot;)/)
-  assert.match(html, /This phase is a final phase\./)
-  assert.match(html, /<h3 id="mail-9">\s+Welcome/)
+  assert.match(html, /Pipefy Documentation of Pipe (?:'|&#0?39;)Test Pipe(?:'|&#0?39;)/v)
+  assert.match(html, /Phase (?:'|&#0?39;)Start(?:'|&#0?39;)/v)
+  assert.match(html, /This field has type (?:"|&quot;)short_text(?:"|&quot;)/v)
+  assert.match(html, /This phase is a final phase\./v)
+  assert.match(html, /<h3 id="mail-9">\s+Welcome/v)
 })
 
 test('edits an e-mail template with the editor and input prompts', {skip: process.platform === 'win32'}, async () => {
@@ -138,7 +143,7 @@ test('edits an e-mail template with the editor and input prompts', {skip: proces
   )
   assert.equal(code, 0, stderr + stdout)
   const update = requests.at(-1)
-  assert.match(update.query, /mutation updateEmailTemplate/)
+  assert.match(update.query, /mutation updateEmailTemplate/v)
   assert.equal(update.variables.body, '<p>Dear {{card.field42}}</p> and goodbye')
   assert.equal(update.variables.subject, 'New subject')
 })
