@@ -8,7 +8,7 @@
   },
   "bugs": "https://github.com/GenieTim/PipefyEnhancer/issues",
   "dependencies": {
-    "@inquirer/prompts": "^7.9.0",
+    "@inquirer/prompts": "^10.0.2",
     "@oclif/core": "^4.8.0",
     "@oclif/plugin-help": "^6.2.35",
     "@oclif/plugin-version": "^2.2.36",
