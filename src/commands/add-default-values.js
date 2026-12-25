@@ -1,4 +1,4 @@
-import {Command, Flags} from '@oclif/core'
+import {Args, Command, Flags} from '@oclif/core'
 import {GraphQLClient, gql} from 'graphql-request'
 import asyncForEach from '../utils/async-foreach.js'
 
@@ -171,14 +171,13 @@ AddDefaultValuesCommand.flags = {
   }),
 }
 
-AddDefaultValuesCommand.args = [
-  {
-    name: 'token',
+AddDefaultValuesCommand.args = {
+  token: Args.string({
     required: true,
     description: 'The API-Token for the Pipefy GraphQL API',
     hidden: false,
-  },
-]
+  }),
+}
 
 // module.exports = AddDefaultValuesCommand
 export default AddDefaultValuesCommand

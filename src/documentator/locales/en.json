@@ -64,5 +64,6 @@
   "a moved card in pipe %s (#%s)": "a moved card in pipe %s (#%s)",
   "into phase": "into phase",
   "an E-Mail received in pipe %s (#%s)": "an E-Mail received in pipe %s (#%s)",
-  "in phase": "in phase"
+  "in phase": "in phase",
+  "This field has type \"%s\"": "This field has type \"%s\""
 }
