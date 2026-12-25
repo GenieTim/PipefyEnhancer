@@ -3805,10 +3805,10 @@ wrap-ansi@^7.0.0:
     string-width "^4.1.0"
     strip-ansi "^6.0.0"
 
-y18n@^5.0.8:
-  version "5.0.8"
-  resolved "https://registry.npmjs.org/y18n/-/y18n-5.0.8.tgz"
-  integrity sha512-0pfFzegeDWJHJIAmTLRP2DwHjdF5s7jo9tuztdQxAhINCdvS+3nGINqPd00AphqJR/0LhANUS6/+7SCb98YOfA==
+y18n@^6.0.0:
+  version "6.0.0"
+  resolved "https://registry.yarnpkg.com/y18n/-/y18n-6.0.0.tgz#15943b53e8fddd8484419f0dc1be3d6ef21938bd"
+  integrity sha512-rhubrFuTKST6GvPhxx/xHLezZOwZIpADLoiEx8mZJZ3E2Lt9AEdiUaX5AcVXNlKiAIitUck2XkKBhVGsEuMT9A==
 
 yocto-queue@^0.1.0:
   version "0.1.0"
