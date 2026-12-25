@@ -1,6 +1,6 @@
 import oclif from 'eslint-config-oclif'
 
-export default [
+const config = [
   {ignores: ['src/documentator/templates_cache/']},
   ...oclif,
   {
@@ -9,3 +9,5 @@ export default [
     rules: {'mocha/no-global-tests': 'off', 'mocha/no-top-level-hooks': 'off'},
   },
 ]
+
+export default config

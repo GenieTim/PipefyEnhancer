@@ -46,6 +46,7 @@ function answer(query) {
   throw new Error(`Unexpected query: ${query}`)
 }
 
+// eslint-disable-next-line unicorn/no-global-object-property-assignment
 globalThis.fetch = async (url, options) => {
   const {query, variables} = JSON.parse(options.body)
   const authorization = new Headers(options.headers).get('Authorization')
