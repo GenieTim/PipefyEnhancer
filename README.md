@@ -36,6 +36,15 @@ Other descriptions on how to obtain your token can be found in the [official doc
 
 # Usage
 
+Use `pipefy-enhancer convert-assignee-field TOKEN PIPE_ID FIELD_ID` to preview
+copying one phase's assignee field. Add `--apply` to create a private table
+with one record per assigned user (name and available email), a multi-value
+connector and links for the cards visible to the token. Empty fields are skipped.
+Review the table permissions before sharing it. The original field, templates
+and automations stay in place. This is a one-time copy, not ongoing sync.
+If a request fails, inspect the table and connector IDs printed so far before
+retrying. Pipefy does not undo earlier writes.
+
 <!-- usage -->
 ```sh-session
 $ npm install -g pipefy-enhancer
