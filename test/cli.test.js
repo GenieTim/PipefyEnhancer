@@ -112,6 +112,79 @@ test('requires the arguments of a command', async () => {
   assert.deepEqual(requests, [])
 })
 
+test('previews assignees on all pages without writing', async () => {
+  const {code, requests, stderr, stdout} = await run(['convert-assignee-field', 'secret', '7', 'owner'])
+  assert.equal(code, 0, stderr)
+  assert.match(stdout, /2 users and 2 cards/v)
+  assert.equal(requests.length, 3)
+  assert.ok(requests.every(({query}) => !query.includes('mutation')))
+  assert.equal(requests[2].variables.after, 'next')
+})
+
+test('copies assignees once per user and writes only to the new connector', async () => {
+  const {code, requests, stderr} = await run(['convert-assignee-field', 'secret', '7', 'owner', '--apply'])
+  assert.equal(code, 0, stderr)
+  const people = requests.filter(({query}) => query.includes('mutation Person'))
+  assert.equal(people.length, 2)
+  assert.equal(people[0].variables.input.fields_attributes[0].field_value, 'a@example.com')
+  assert.deepEqual(people[1].variables.input.fields_attributes, [])
+  const links = requests.filter(({query}) => query.includes('mutation Link'))
+  assert.deepEqual(links.map(({variables: {input}}) => [input.card_id, input.field_id, input.new_value]), [
+    ['a', 'link', ['Alice-id', 'Bob-id']],
+    ['b', 'link', ['Bob-id']],
+  ])
+})
+
+test('rejects an invalid source field before writing', async () => {
+  const {code, requests} = await run(['convert-assignee-field', 'secret', '7', 'missing', '--apply'])
+  assert.notEqual(code, 0)
+  assert.equal(requests.length, 1)
+})
+
+test('rejects a duplicate assignee connector before writing', async () => {
+  const {code, requests} = await run(['convert-assignee-field', 'secret', '8', 'owner', '--apply'])
+  assert.notEqual(code, 0)
+  assert.equal(requests.length, 1)
+})
+
+test('stops copying assignees when Pipefy rejects an update', async () => {
+  const {code, requests, stderr} = await run(['convert-assignee-field', 'secret', '7', 'owner', '--apply'], {
+    env: {FAKE_PIPEFY_FAIL_LINK: '1'},
+  })
+  assert.notEqual(code, 0)
+  assert.match(stderr, /Could not link card a/v)
+  assert.equal(requests.filter(({query}) => query.includes('mutation Link')).length, 1)
+})
+
+test('skips empty assignees without creating a table', async () => {
+  const {code, requests, stderr} = await run(['convert-assignee-field', 'secret', '9', 'owner', '--apply'])
+  assert.equal(code, 0, stderr)
+  assert.ok(requests.every(({query}) => !query.includes('mutation')))
+})
+
+test('stops before writing on an incomplete page', async () => {
+  const {code, requests} = await run(['convert-assignee-field', 'secret', '10', 'owner', '--apply'])
+  assert.notEqual(code, 0)
+  assert.ok(requests.every(({query}) => !query.includes('mutation')))
+})
+
+test('does not copy users to a public table', async () => {
+  const {code, requests} = await run(['convert-assignee-field', 'secret', '7', 'owner', '--apply'], {
+    env: {FAKE_PUBLIC: '1'},
+  })
+  assert.notEqual(code, 0)
+  assert.match(requests.at(-1).query, /public: false/v)
+})
+
+test('keeps personal details out of GraphQL errors', async () => {
+  const {code, stderr, stdout} = await run(['convert-assignee-field', 'secret', '7', 'owner', '--apply'], {
+    env: {FAKE_REJECT_EMAIL: '1'},
+  })
+  assert.notEqual(code, 0)
+  assert.match(stderr, /Pipefy rejected/v)
+  assert.doesNotMatch(stderr + stdout, /a@example.com/v)
+})
+
 test('generates the translated documentation of a pipe', async () => {
   const {code, requests, stderr} = await run(['generate-docs', 'secret', '1', '7', '--filename', 'docs'])
   assert.equal(code, 0, stderr)
